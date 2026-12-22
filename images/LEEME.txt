@@ -1,0 +1,3 @@
+Guardá acá las fotos de los productos.
+Después, en index.html, buscá la lista PRODUCTOS y escribí la ruta en el último lugar de la línea:
+["Body de red","Bodys",21500,"images/body-de-red.webp"],

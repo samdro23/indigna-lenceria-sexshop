@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indigna</title>
+<meta name="claude:search" content="Tienda online de muestra de Indigna, un local de lencería y sex shop. La portada roja con letras negras deja elegir entre dos secciones, cada una con su propia página de productos, precios y espacio para fotos. Antes de entrar pregunta si la persona es mayor de 18. Un carrito suma los productos, muestra el total y arma el pedido para WhatsApp. Catálogo, e-commerce, boceto de página web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,700;1,6..96,900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* COLORES: para cambiarlos, tocá solo estas líneas */
+:root{color-scheme:light;--rojo:#e8132f;--negro:#12060a;--vino:#3d0814;--rosa:#ffdcdc;
+  --titulo:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;--texto:"Figtree","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--rojo);color:var(--negro);font:500 16px/1.5 var(--texto);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+h1,h2{font-family:var(--titulo);font-style:italic;font-weight:900;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+.ancho{width:min(1240px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--negro);outline-offset:3px}
+header :focus-visible,.puerta:focus-visible,.barra :focus-visible,footer :focus-visible{outline-color:var(--rosa)}
+.puntilla{height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='30'%3E%3Cpath fill='%2312060a' fill-rule='evenodd' d='M0 0h44v6a22 22 0 0 1-44 0zM22 8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM8 6a2.6 2.6 0 1 0 0 5.200 2.600 2.600 0 0 0 0-5.200zM36 6a2.600 2.600 0 1 0 0 5.200 2.600 2.600 0 0 0 0-5.200zM22 20.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'/%3E%3C/svg%3E") repeat-x center top}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ BARRA DE ARRIBA ============ -->
+<style>
+header{background:var(--negro);color:var(--rosa);position:sticky;top:0;z-index:10}
+header .ancho{display:flex;align-items:center;gap:clamp(10px,3vw,28px);min-height:60px}
+.logo{font:italic 900 25px/1 var(--titulo);text-decoration:none;color:var(--rojo);margin-right:auto}
+.mayores{font-size:14px;margin-right:auto}
+nav{display:flex;gap:clamp(10px,3vw,28px)}
+nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;font-size:15px;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--rojo)}
+.verCarrito{display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:4px}
+.verCarrito svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.cuenta{background:var(--rojo);color:var(--negro);font-weight:700;font-size:14px;min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;padding-inline:6px}
+</style>
+<header>
+  <div class="ancho">
+    <a class="logo" id="logo" href="#inicio" hidden>Indigna</a>
+    <span class="mayores" id="mayores">Solo +18</span>
+    <nav aria-label="Secciones">
+      <a href="#lenceria">Lencería</a>
+      <a href="#sex-shop">Sex shop</a>
+    </nav>
+    <button class="verCarrito" data-abrir aria-label="Abrir el carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg>
+      <span class="cuenta" data-cuenta>0</span>
+    </button>
+  </div>
+</header>
+<div class="puntilla" aria-hidden="true"></div>
+
+<main>
+<!-- ============ PORTADA ============ -->
+<style>
+.portada{text-align:center;padding:clamp(6px,2vw,20px) 0 clamp(40px,6vw,72px)}
+.portada h1{font-size:clamp(82px,17vw,180px);letter-spacing:-.035em;line-height:.95;padding-bottom:.08em}
+.portada>.ancho>p{font-size:clamp(17px,2.4vw,21px);margin-bottom:clamp(20px,3vw,34px)}
+.puertas{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.puerta{background:var(--negro);color:var(--rosa);text-decoration:none;text-align:left;display:flex;flex-direction:column;overflow:hidden;border-radius:6px}
+.puerta svg{display:block;width:100%;height:clamp(210px,25vw,300px);transition:transform .5s ease}
+.puerta:hover svg{transform:scale(1.04)}
+.puerta div{padding:18px clamp(14px,2.4vw,28px) 22px;background:var(--negro);position:relative}
+.puerta h2{font-size:clamp(28px,5vw,52px);color:var(--rojo)}
+.puerta p{margin-top:8px;font-size:clamp(15px,1.8vw,17px);line-height:1.4}
+.puerta span{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding-inline:18px;background:var(--rojo);color:var(--negro);font-weight:700;border-radius:4px}
+.como{margin-top:clamp(28px,4vw,48px);font-size:clamp(17px,2.2vw,20px);max-width:44ch;margin-inline:auto;text-wrap:balance}
+@media(max-width:520px){.puertas{grid-template-columns:minmax(0,1fr)}.puerta svg{height:200px}}
+</style>
+<section class="portada" id="vistaInicio">
+  <div class="ancho">
+    <h1>Indigna</h1>
+    <p>Lencería y sex shop. ¿Qué estás buscando?</p>
+    <div class="puertas">
+      <a class="puerta" href="#lenceria">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="300" fill="#12060a"/>
+          <path d="M0 0h158c10 60 10 90 2 150s-8 100 2 150H0z" fill="#e8132f"/>
+          <path d="M400 0H242c-10 60-10 90-2 150s8 100-2 150h162z" fill="#e8132f"/>
+          <path d="M60 0c14 70 14 220 0 300h-60V0zM340 0c-14 70-14 220 0 300h60V0z" fill="#a80a20"/>
+          <path d="M100 0c12 80 12 220 0 300M300 0c-12 80-12 220 0 300" fill="none" stroke="#a80a20" stroke-width="4"/>
+          <path d="M158 0c10 60 10 90 2 150s-8 100 2 150M242 0c-10 60-10 90-2 150s8 100-2 150" fill="none" stroke="#12060a" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round" transform="translate(0 0)"/>
+          <g fill="none" stroke="#ffdcdc" stroke-width="8" stroke-linecap="round">
+            <path d="M144 26 256 76M256 26 144 76M144 76 256 126M256 76 144 126M144 176 256 226M256 176 144 226M144 226 256 276M256 226 144 276"/>
+          </g>
+          <g fill="#12060a" stroke="#ffdcdc" stroke-width="4">
+            <circle cx="141" cy="26" r="8"/><circle cx="141" cy="76" r="8"/><circle cx="141" cy="126" r="8"/><circle cx="141" cy="176" r="8"/><circle cx="141" cy="226" r="8"/><circle cx="141" cy="276" r="8"/>
+            <circle cx="259" cy="26" r="8"/><circle cx="259" cy="76" r="8"/><circle cx="259" cy="126" r="8"/><circle cx="259" cy="176" r="8"/><circle cx="259" cy="226" r="8"/><circle cx="259" cy="276" r="8"/>
+          </g>
+          <path d="M196 154c-14 30-22 52-40 76l14-2 6 13c14-26 22-54 27-84zM204 154c14 30 22 52 40 76l-14-2-6 13c-14-26-22-54-27-84z" fill="#eeb4b8"/>
+          <path d="M200 151c-26-36-74-44-80-22s44 40 80 22zM200 151c26-36 74-44 80-22s-44 40-80 22z" fill="#ffdcdc"/>
+          <path d="M196 150c-22-14-48-24-62-20 12 14 36 22 62 20zM204 150c22-14 48-24 62-20-12 14-36 22-62 20z" fill="#eeb4b8"/>
+          <rect x="188" y="138" width="24" height="26" rx="9" fill="#fff0ef"/>
+        </svg>
+        <div><h2>Lencería</h2><p>Conjuntos de encaje, tangas, corpiños y bodys</p><span>Ver lencería</span></div>
+      </a>
+      <a class="puerta" href="#sex-shop">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <rect width="400" height="300" fill="#3d0814"/>
+          <path d="M0 214h400v86H0z" fill="#12060a"/>
+          <g transform="translate(158 132) rotate(-20)">
+            <rect x="-52" y="-78" width="112" height="164" rx="11" fill="#12060a" opacity=".5"/>
+            <rect x="-58" y="-84" width="112" height="164" rx="11" fill="#e8132f"/>
+            <rect x="-49" y="-75" width="94" height="146" rx="6" fill="none" stroke="#ffdcdc" stroke-width="3"/>
+            <path d="M-2-40 26-2-2 36-30-2z" fill="none" stroke="#ffdcdc" stroke-width="3"/><path d="M-2-20 12-2-2 16-16-2z" fill="#ffdcdc"/>
+          </g>
+          <g transform="translate(232 124) rotate(9)">
+            <rect x="-50" y="-78" width="112" height="164" rx="11" fill="#12060a" opacity=".5"/>
+            <rect x="-56" y="-84" width="112" height="164" rx="11" fill="#ffdcdc"/>
+            <path d="M0 40C-62-4-34-46 0-18 34-46 62-4 0 40z" fill="#e8132f"/>
+            <path d="M-42-58c-12-8-7-17 0-11 7-6 12 3 0 11zM42 56c12 8 7 17 0 11-7 6-12-3 0-11z" fill="#e8132f"/>
+          </g>
+          <path d="M78 262l66 22 74-30-40-14zM262 270l58 18 66-24-34-14z" fill="#000" opacity=".55"/>
+          <g transform="translate(118 214)">
+            <path d="M0-52 50-27 0-2-50-27z" fill="#ff5a6c"/><path d="M-50-27 0-2v56l-50-26z" fill="#e8132f"/><path d="M50-27 0-2v56l50-26z" fill="#a80a20"/>
+            <path d="M0-13C-24-27-14-41 0-33c14-8 24 6 0 20z" fill="#12060a"/>
+            <g fill="#ffdcdc"><ellipse cx="-37" cy="-5" rx="5" ry="6.500"/><ellipse cx="-25" cy="13" rx="5" ry="6.500"/><ellipse cx="-13" cy="32" rx="5" ry="6.500"/><ellipse cx="15" cy="32" rx="5" ry="6.500"/><ellipse cx="36" cy="-4" rx="5" ry="6.500"/></g>
+          </g>
+          <g transform="translate(306 226) scale(.9)">
+            <path d="M0-52 50-27 0-2-50-27z" fill="#fff0ef"/><path d="M-50-27 0-2v56l-50-26z" fill="#ffdcdc"/><path d="M50-27 0-2v56l50-26z" fill="#e3a3a9"/>
+            <g fill="#e8132f"><ellipse cx="0" cy="-27" rx="9" ry="5"/><ellipse cx="-37" cy="-5" rx="5" ry="6.500"/><ellipse cx="-13" cy="6" rx="5" ry="6.500"/><ellipse cx="-37" cy="20" rx="5" ry="6.500"/><ellipse cx="-13" cy="32" rx="5" ry="6.500"/></g>
+            <path d="M25 30C6 24 12-1 25 7c13-14 19 5 0 23z" fill="#a80a20"/>
+          </g>
+        </svg>
+        <div><h2>Sex shop</h2><p>Juguetes, cartas, dados y vasos para jugar de a dos o en grupo</p><span>Ver sex shop</span></div>
+      </a>
+    </div>
+    <p class="como">Vas sumando lo que te gusta al carrito, ves el total en todo momento y mandás el pedido por WhatsApp.</p>
+  </div>
+</section>
+
+<!-- ============ PÁGINA DE CADA SECCIÓN ============ -->
+<style>
+.seccion{padding:clamp(14px,3vw,32px) 0 clamp(48px,6vw,80px)}
+.cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px}
+.cab h1{font-size:clamp(46px,9vw,92px);letter-spacing:-.02em;outline:0}
+.cab a{min-height:44px;display:flex;align-items:center;font-weight:700;text-underline-offset:4px}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 26px}
+.filtros input{flex:1 1 220px;max-width:340px;min-height:46px;font:500 16px var(--texto);color:var(--negro);background:var(--rosa);border:2px solid var(--negro);border-radius:4px;padding:0 14px}
+.filtros input::placeholder{color:#6d3a42;opacity:1}
+.tipos{display:flex;flex-wrap:wrap;gap:8px}
+.tipos button{min-height:46px;padding-inline:15px;border:2px solid var(--negro);border-radius:4px;font-weight:600;font-size:15px}
+.tipos button:hover{background:rgba(18,6,10,.12)}
+.tipos [aria-pressed=true],.tipos [aria-pressed=true]:hover{background:var(--negro);color:var(--rosa)}
+#grilla{display:grid;gap:30px 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:680px){#grilla{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1040px){#grilla{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px}}
+.prod{display:flex;flex-direction:column}
+.foto{aspect-ratio:4/5;background:var(--negro);color:var(--rosa);border-radius:4px;overflow:hidden;display:grid;place-items:center;position:relative}
+.foto::before{content:"";position:absolute;inset:12px;border:1.500px dashed #a8414f;border-radius:2px}
+.foto.lista::before{display:none}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto span{display:grid;justify-items:center;gap:8px;font-size:14px}
+.foto svg{width:34px;height:34px;fill:none;stroke:var(--rojo);stroke-width:1.6;stroke-linejoin:round}
+.prod h2{font:600 17px/1.3 var(--texto);margin:12px 0 2px}
+.precio{font-weight:700;font-size:21px;margin:auto 0 10px;font-variant-numeric:tabular-nums}
+.mas{width:100%;min-height:46px;background:var(--negro);color:var(--rosa);border-radius:4px;font-weight:700}
+.mas:hover{background:var(--vino)}
+.pasos{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;text-align:center;border:2px solid var(--negro);border-radius:4px;font-weight:700;height:46px;background:var(--rosa)}
+.pasos button{height:100%;font-size:22px;line-height:1}
+.pasos button:hover{background:var(--negro);color:var(--rosa)}
+.nada{padding:40px 0;font-size:18px}
+.nada button{font-weight:700;text-decoration:underline;min-height:44px}
+</style>
+<section class="seccion" id="vistaSeccion" hidden>
+  <div class="ancho">
+    <div class="cab"><h1 id="tituloSeccion" tabindex="-1"></h1><a id="otra" href="#inicio"></a></div>
+    <div class="filtros">
+      <input id="buscador" type="search" placeholder="Buscar en esta sección" aria-label="Buscar en esta sección" autocomplete="off">
+      <div class="tipos" id="tipos" role="group" aria-label="Filtrar por tipo"></div>
+    </div>
+    <div id="grilla"></div>
+    <p class="nada" id="nada" hidden>No hay productos con esa búsqueda. <button id="verTodo">Ver todo</button></p>
+  </div>
+</section>
+</main>
+
+<!-- ============ PIE ============ -->
+<style>
+.puntilla.abajo{transform:scaleY(-1);margin-bottom:-1px}
+footer{background:var(--negro);color:var(--rosa);padding:26px 0 34px}
+footer .ancho{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between}
+footer strong{font:italic 900 38px/1 var(--titulo);color:var(--rojo)}
+footer p{font-size:15px;max-width:58ch}
+body.conBarra footer{padding-bottom:110px}
+</style>
+<div class="puntilla abajo" aria-hidden="true"></div>
+<footer><div class="ancho"><strong>Indigna</strong>
+<p>Venta exclusiva para mayores de 18 años. Página de muestra: los productos y los precios son de ejemplo.</p></div></footer>
+
+<!-- ============ BARRA CON EL TOTAL ============ -->
+<style>
+.barra{position:fixed;inset:auto 0 0;z-index:9;background:var(--negro);color:var(--rosa);border-top:3px solid var(--rosa);padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+.barra .ancho{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.barra p{line-height:1.2;font-size:14px}.barra b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.barra button{background:var(--rojo);color:var(--negro);font-weight:700;min-height:48px;padding-inline:22px;border-radius:4px}
+</style>
+<div class="barra" id="barra" hidden><div class="ancho">
+  <p aria-live="polite"><span id="barraCant"></span><b id="barraTotal"></b></p>
+  <button data-abrir>Ver carrito</button>
+</div></div>
+
+<!-- ============ CARRITO ============ -->
+<style>
+dialog{margin:0 0 0 auto;width:min(440px,100%);max-width:none;height:100%;max-height:none;border:0;padding:0;background:var(--rosa);color:var(--negro)}
+dialog::backdrop{background:rgba(18,6,10,.65)}
+dialog[open]{animation:entra .25s ease}@keyframes entra{from{transform:translateX(60px);opacity:0}}
+.caja{height:100%;display:flex;flex-direction:column}
+.caja>div{padding-inline:20px}
+.tope{display:flex;justify-content:space-between;align-items:center;padding-block:14px;border-bottom:2px solid var(--negro)}
+.tope h2{font-size:34px}
+.cerrar{width:44px;height:44px;font-size:30px;line-height:1}
+.items{flex:1;overflow-y:auto}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding-block:16px;border-bottom:1px solid #d99ba1;align-items:center}
+.item b{font-weight:600;line-height:1.3}.item>span{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.item .pasos{width:146px;background:none}
+.quitar{text-decoration:underline;min-height:44px;font-size:15px;justify-self:end}
+.vacio{padding-block:36px;font-size:18px}
+.vacio button{display:block;margin-top:14px;font-weight:700;text-decoration:underline;min-height:44px}
+.fin{background:var(--rojo);padding-block:16px max(18px,env(safe-area-inset-bottom))}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.total b{font-size:34px;font-variant-numeric:tabular-nums}
+.pedir{display:grid;place-items:center;text-align:center;min-height:52px;margin-top:10px;background:var(--negro);color:var(--rosa);font-weight:700;text-decoration:none;border-radius:4px}
+.pedir:hover{background:var(--vino)}
+.vaciar{width:100%;min-height:44px;margin-top:4px;text-decoration:underline}
+</style>
+<dialog id="carrito" aria-labelledby="tituloCarrito"><div class="caja">
+  <div class="tope"><h2 id="tituloCarrito">Tu carrito</h2><button class="cerrar" id="cerrar" aria-label="Cerrar el carrito">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="fin" id="fin">
+    <p class="total"><span id="cantFin"></span><b id="totalFin"></b></p>
+    <a class="pedir" id="pedir" target="_blank" rel="noopener" href="https://wa.me/">Mandar pedido por WhatsApp</a>
+    <button class="vaciar" id="vaciar">Vaciar carrito</button>
+  </div>
+</div></dialog>
+
+<!-- ============ CARTEL +18 ============ -->
+<style>
+#edad{width:100%;height:100%;margin:0;background:var(--negro);color:var(--rosa);text-align:center;animation:none}
+#edad[open]{display:flex;flex-direction:column}
+#edad>div:last-child{flex:1;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px 20px}
+#edad h2{font-size:clamp(64px,17vw,130px);color:var(--rojo);letter-spacing:-.03em;padding-bottom:.1em}
+#edad p{font-size:clamp(18px,3vw,22px);max-width:34ch;text-wrap:balance}
+#edad .opciones:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}
+#edad button{min-height:52px;padding-inline:24px;border-radius:4px;font-weight:700;border:2px solid var(--rojo)}
+#edad #soyMayor{background:var(--rojo);color:var(--negro)}
+#edad :focus-visible{outline-color:var(--rosa)}
+</style>
+<dialog id="edad" aria-labelledby="preguntaEdad">
+  <div>
+    <h2>Indigna</h2>
+    <p id="preguntaEdad">¿Sos mayor de 18 años?</p>
+    <p id="textoEdad">Esta página tiene productos solo para adultos.</p>
+    <div class="opciones"><button id="soyMayor">Sí, entrar</button><button id="soyMenor">No, salir</button></div>
+  </div>
+</dialog>
+
+<script>
+{
+/* ==================================================================
+   1) DATOS DEL LOCAL
+   WhatsApp: 549 + código de área + número, sin 0 ni 15.
+   OJO: este es el número de prueba, cambialo por el del local.
+   ================================================================== */
+const WHATSAPP = "5492645859299";
+
+/* ==================================================================
+   2) PRODUCTOS: [nombre, tipo, precio, foto]
+   Para poner una foto: guardala en la carpeta images/ y escribí la
+   ruta en el último lugar, por ejemplo "images/conjunto-rojo.webp"
+   ================================================================== */
+const TIENDA = {
+  "lenceria": { titulo:"Lencería", productos:[
+    ["Conjunto de encaje rojo","Conjuntos",38500,""],
+    ["Conjunto de encaje negro con portaligas","Conjuntos",46900,""],
+    ["Conjunto de tul bordado","Conjuntos",41200,""],
+    ["Tanga erótica con abertura","Tangas",11900,""],
+    ["Tanga de encaje con moño","Tangas",9800,""],
+    ["Pack de 3 tangas de encaje","Tangas",24500,""],
+    ["Corpiño de encaje sin aro","Corpiños",19900,""],
+    ["Corpiño push up de satén","Corpiños",26400,""],
+    ["Corpiño de tiras cruzadas","Corpiños",23700,""],
+    ["Body de encaje con espalda abierta","Bodys",36800,""],
+    ["Body de red","Bodys",21500,""],
+    ["Medias de red con liga","Medias",12600,""]
+  ]},
+  "sex-shop": { titulo:"Sex shop", productos:[
+    ["Bala vibradora","Vibradores",18900,""],
+    ["Vibrador doble estimulación","Vibradores",62500,""],
+    ["Succionador recargable","Vibradores",54800,""],
+    ["Consolador de silicona con ventosa","Consoladores",39900,""],
+    ["Consolador de vidrio","Consoladores",44600,""],
+    ["Cartas eróticas para parejas","Cartas",14500,""],
+    ["Cartas verdad o reto hot","Cartas",13200,""],
+    ["Dados de posiciones","Dados",7900,""],
+    ["Dados eróticos que brillan en la oscuridad","Dados",8600,""],
+    ["Vasos de shot con prendas, set x4","Vasos",16800,""],
+    ["Vaso ruleta de retos","Vasos",19400,""],
+    ["Lubricante a base de agua","Lubricantes y aceites",10900,""],
+    ["Aceite para masajes con efecto calor","Lubricantes y aceites",12300,""]
+  ]}
+};
+
+/* ==================================================================
+   De acá para abajo es el funcionamiento. No hace falta tocar nada.
+   ================================================================== */
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const plata = n => "$" + n.toLocaleString("es-AR");
+const limpio = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const cantTexto = n => n === 1 ? "1 producto" : n + " productos";
+
+const TODOS = {};
+for (const s in TIENDA) TIENDA[s].productos = TIENDA[s].productos.map(([nombre, tipo, precio, foto]) => {
+  const id = limpio(nombre).replace(/[^a-z0-9]+/g, "-");
+  return TODOS[id] = { id, nombre, tipo, precio, foto, seccion: TIENDA[s].titulo };
+});
+
+let carro = {}, anterior = null, seccion = null, tipo = "Todo";
+const cargar = o => { carro = {}; for (const id in o || {}) if (TODOS[id] && o[id] > 0) carro[id] = Math.min(99, o[id] | 0); };
+try { cargar(JSON.parse(localStorage.getItem("indigna-carrito"))); } catch (e) {}
+
+const pasos = p => `<div class="pasos" role="group" aria-label="Cantidad de ${esc(p.nombre)}">
+  <button data-d="-1" data-id="${p.id}" aria-label="Sacar uno">−</button><span>${carro[p.id]}</span>
+  <button data-d="1" data-id="${p.id}" aria-label="Sumar uno">+</button></div>`;
+const control = p => carro[p.id] ? pasos(p) : `<button class="mas" data-d="1" data-id="${p.id}" aria-label="Agregar ${esc(p.nombre)} al carrito">Agregar</button>`;
+
+function pintarGrilla() {
+  if (!seccion) return;
+  const palabras = limpio($("buscador").value).split(/\s+/).filter(Boolean);
+  const lista = TIENDA[seccion].productos.filter(p => (tipo === "Todo" || p.tipo === tipo) &&
+    palabras.every(w => limpio(p.nombre + " " + p.tipo).includes(w)));
+  $("grilla").innerHTML = lista.map(p => `<article class="prod">
+    <div class="foto${p.foto ? " lista" : ""}">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`
+      : `<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4.500L9 4.500h6L16.500 7H21v12.500H3z"/><circle cx="12" cy="13" r="3.800"/></svg>Acá va la foto</span>`}</div>
+    <h2>${esc(p.nombre)}</h2><p class="precio">${plata(p.precio)}</p>
+    <div data-control="${p.id}">${control(p)}</div></article>`).join("");
+  $("nada").hidden = lista.length > 0;
+}
+function pintarTipos() {
+  const tipos = ["Todo", ...new Set(TIENDA[seccion].productos.map(p => p.tipo))];
+  $("tipos").innerHTML = tipos.map(t => `<button data-tipo="${esc(t)}" aria-pressed="${t === tipo}">${esc(t)}</button>`).join("");
+}
+function pintarCarro() {
+  const ids = Object.keys(carro);
+  const cant = ids.reduce((a, id) => a + carro[id], 0);
+  const total = ids.reduce((a, id) => a + carro[id] * TODOS[id].precio, 0);
+  document.querySelectorAll("[data-cuenta]").forEach(e => e.textContent = cant);
+  document.querySelectorAll("[data-control]").forEach(e => e.innerHTML = control(TODOS[e.dataset.control]));
+  $("barra").hidden = !cant;
+  document.body.classList.toggle("conBarra", cant > 0);
+  $("barraCant").textContent = "Llevás " + cantTexto(cant);
+  $("barraTotal").textContent = $("totalFin").textContent = plata(total);
+  $("cantFin").textContent = "Total, " + cantTexto(cant);
+  $("fin").hidden = !cant;
+  $("items").innerHTML = cant ? ids.map(id => { const p = TODOS[id];
+    return `<div class="item"><b>${esc(p.nombre)}</b><span>${plata(p.precio * carro[id])}</span>${pasos(p)}
+      <button class="quitar" data-quitar="${id}" aria-label="Quitar ${esc(p.nombre)}">Quitar</button></div>`; }).join("")
+    : `<div class="vacio">Todavía no agregaste nada.${anterior ? '<button id="deshacer">Recuperar lo que tenías</button>' : ""}<button id="seguir">Seguir mirando</button></div>`;
+  const msj = "Hola Indigna! Quiero hacer este pedido:\n" +
+    ids.map(id => `- ${carro[id]} x ${TODOS[id].nombre}: ${plata(TODOS[id].precio * carro[id])}`).join("\n") + `\nTotal: ${plata(total)}`;
+  $("pedir").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msj)}`;
+  try { localStorage.setItem("indigna-carrito", JSON.stringify(carro)); } catch (e) {}
+}
+
+function navegar(foco) {
+  const h = location.hash.slice(1);
+  seccion = TIENDA[h] ? h : null;
+  $("vistaInicio").hidden = !!seccion;
+  $("vistaSeccion").hidden = !seccion;
+  $("logo").hidden = !seccion;
+  $("mayores").hidden = !!seccion;
+  document.querySelectorAll("nav a").forEach(a => a.hash.slice(1) === seccion ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (seccion) {
+    const otra = Object.keys(TIENDA).find(s => s !== seccion);
+    tipo = "Todo"; $("buscador").value = "";
+    $("tituloSeccion").textContent = TIENDA[seccion].titulo;
+    $("otra").textContent = "Ir a " + TIENDA[otra].titulo.toLowerCase();
+    $("otra").href = "#" + otra;
+    pintarTipos(); pintarGrilla();
+    if (foco) $("tituloSeccion").focus({ preventScroll: true });
+  }
+  if (foco) scrollTo(0, 0);
+}
+
+/* --- cartel +18: pregunta una vez por visita --- */
+let mayor = false;
+try { mayor = sessionStorage.getItem("indigna-mayor") === "si"; } catch (e) {}
+$("edad").addEventListener("cancel", e => e.preventDefault());
+$("edad").addEventListener("close", () => { if (!mayor) $("edad").showModal(); });
+$("soyMayor").addEventListener("click", () => {
+  mayor = true;
+  try { sessionStorage.setItem("indigna-mayor", "si"); } catch (e) {}
+  $("edad").close();
+});
+$("soyMenor").addEventListener("click", () => {
+  $("preguntaEdad").textContent = "No podés entrar";
+  $("textoEdad").textContent = "Esta página es solo para mayores de 18 años. Ya podés cerrarla.";
+  document.querySelector("#edad .opciones").hidden = true;
+});
+if (!mayor) $("edad").showModal();
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (e.target === $("carrito")) return $("carrito").close();
+  if (!b) return;
+  const { d, id, quitar, tipo: t } = b.dataset;
+  if ("abrir" in b.dataset) $("carrito").showModal();
+  else if (d) {
+    const zona = b.closest("#items") ? "#items" : "#grilla";
+    const n = Math.min(99, (carro[id] || 0) + +d);
+    if (n > 0) carro[id] = n; else delete carro[id];
+    anterior = null; pintarCarro();
+    const vuelve = document.querySelector(`${zona} [data-id="${id}"][data-d="${d}"]`) || document.querySelector(`${zona} [data-id="${id}"]`) || (zona === "#items" && $("cerrar"));
+    if (vuelve) vuelve.focus({ preventScroll: true });
+  }
+  else if (quitar) { delete carro[quitar]; pintarCarro(); $("cerrar").focus(); }
+  else if (t) { tipo = t; pintarTipos(); pintarGrilla(); document.querySelector('#tipos [aria-pressed="true"]').focus({ preventScroll: true }); }
+  else if (b.id === "vaciar") { anterior = carro; carro = {}; pintarCarro(); $("cerrar").focus(); }
+  else if (b.id === "deshacer") { carro = anterior; anterior = null; pintarCarro(); $("cerrar").focus(); }
+  else if (b.id === "cerrar" || b.id === "seguir") $("carrito").close();
+  else if (b.id === "verTodo") { tipo = "Todo"; $("buscador").value = ""; pintarTipos(); pintarGrilla(); $("buscador").focus(); }
+});
+$("buscador").addEventListener("input", pintarGrilla);
+addEventListener("hashchange", () => navegar(true));
+addEventListener("claude:export", e => e.detail.setRows("#grilla", Object.values(TODOS).map(p => ({ Sección: p.seccion, Tipo: p.tipo, Producto: p.nombre, Precio: plata(p.precio), "En el carrito": carro[p.id] || 0 }))));
+
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ carro, tipo, q: $("buscador").value }));
+const arrancar = d => {
+  if (d && d.carro) cargar(d.carro);
+  navegar(false);
+  if (seccion && d && d.tipo) {
+    if (TIENDA[seccion].productos.some(p => p.tipo === d.tipo)) tipo = d.tipo;
+    $("buscador").value = d.q || ""; pintarTipos(); pintarGrilla();
+  }
+  pintarCarro();
+};
+if (hot && hot.ready) hot.ready(arrancar); else arrancar(hot && hot.data);
+}
+</script>
+</body>
+</html>
